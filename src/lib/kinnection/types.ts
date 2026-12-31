@@ -39,3 +39,17 @@ export type FamilyData = {
     partnerships: Partnership[];
     parentChildRelationships: ParentChildRelationship[];
 };
+
+export function duplicatePartnerships(a: Partnership, b: Partnership): boolean {
+    return (
+        (a.person1Id === b.person1Id && a.person2Id === b.person2Id) ||
+        (a.person1Id === b.person2Id && a.person2Id === b.person1Id)
+    );
+}
+
+export function duplicateParentChildRelationships(
+    a: ParentChildRelationship,
+    b: ParentChildRelationship,
+): boolean {
+    return a.parentId === b.parentId && a.childId === b.childId;
+}
